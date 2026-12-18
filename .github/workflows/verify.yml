@@ -1,0 +1,25 @@
+name: Verify
+
+# The DSH SessionController.close patch is applied at install by scripts/patch-dependencies.mjs (stopgap, ACRYL tasks.md T114).
+# This runs that script on a fresh install of the DSH package the app pins, so a DSH bump that breaks the patch fails here
+# rather than silently dropping the live mid-task move.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  patch:
+    name: DSH patch on a fresh install
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - name: Apply patch on a fresh install and assert SessionController.close
+        run: node --test test/patch-dependencies.test.ts
