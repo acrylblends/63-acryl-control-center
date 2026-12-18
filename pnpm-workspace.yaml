@@ -9,6 +9,7 @@ allowBuilds:
   protobufjs: true
 # What the frame does not install (the LibreOffice engines, 153 MB): an empty placeholder, as npm's overrides in package.json. Settings > Plugins > Office preview brings it back.
 overrides:
+  '@acryldev/session-move': '0.3.1'
   '@deepseek-ai/libreoffice-kit-darwin-arm64': 'npm:@acryldev/absent@1.0.1'
   '@deepseek-ai/libreoffice-kit-darwin-x64': 'npm:@acryldev/absent@1.0.1'
   '@deepseek-ai/libreoffice-kit-wasm': 'npm:@acryldev/absent@1.0.1'

@@ -67,6 +67,7 @@
     "ws": "8.21.3"
   },
   "overrides": {
+    "@acryldev/session-move": "0.3.1",
     "@deepseek-ai/libreoffice-kit-darwin-arm64": "npm:@acryldev/absent@1.0.1",
     "@deepseek-ai/libreoffice-kit-darwin-x64": "npm:@acryldev/absent@1.0.1",
     "@deepseek-ai/libreoffice-kit-wasm": "npm:@acryldev/absent@1.0.1",
